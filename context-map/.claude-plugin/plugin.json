@@ -1,0 +1,6 @@
+{
+  "name": "context-map",
+  "version": "0.1.2",
+  "description": "Band row and Context pane showing how full the session's context window is, what fills it, and how far off auto-compaction is, from the same figures as /context",
+  "types": "./types/index.d.ts"
+}

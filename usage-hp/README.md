@@ -406,6 +406,10 @@ Both are pruned when a session starts.
 - **A quiet band stops rescanning.** After two quiet minutes the SPEND row re-reads the other sessions' counts; that re-read (several full store scans) now runs at most once per two minutes instead of on every redraw, redraws that arrive while it reads share it, and it is redone at once when the entered figure changes or the month turns. `/hp off` in another session still clears the row on the next redraw.
 - `tests/mutate.py` (new): a clean baseline first, then one mutant per guard above.
 
+## 0.28.1 (2026-12-07)
+
+- **Tighter band on the desktop.** The desktop app stacks the band's rows with its own gap and drops a row's vertical margins, so the row now takes less than a full line of height with its text centred across it, and sits closer to the rows of the other mods. The terminal row is unchanged.
+
 ## 0.28.0 (2026-11-25)
 
 - **`FB`, the weekly Fable bar.** Plans with no five-hour window report `seven_day` alone to mods, and the Fable weekly limit not at all. The mod now reads it off the unified rate-limit headers of the session's own model responses (an `http.fetch` hook that reads and passes on, and sends nothing itself) and draws it as a row of its own: heart, `FB`, bar. A refused request stays refused, a response with no figure keeps the last one, and a measure that repeats the engine's windows still adds no second pace sample with the Fable row held.

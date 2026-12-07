@@ -254,6 +254,13 @@ const syncExpiry = async ($: EngineInterface, seen: CacheStatusLast | null | und
   })
 }
 
+// The desktop stacks the band's rows with its own gap and drops a row's vertical
+// margins, so a row is tightened by its own height: a box shorter than its line,
+// the line centred across it. The terminal has no gap to take back.
+const TIGHT_ROW = 0.6
+const tightRow = (surface: string): { height?: number; alignItems?: 'center' } =>
+  surface === 'desktop' ? { height: TIGHT_ROW, alignItems: 'center' } : {}
+
 export const register: Register = (on, options) => {
   const isNoticeOn = options.expiryNotice === true
   const isGuardOn = options.coldSendGuard === true
@@ -613,7 +620,9 @@ export const register: Register = (on, options) => {
       isFinalStretch = false
 
       return (
-        <Text dimColor wrap="truncate-end">{`○ cache${e.props.view?.agentId === undefined ? '' : ' · main session'} · waiting for first response`}</Text>
+        <Box {...tightRow(e.surface)}>
+          <Text dimColor wrap="truncate-end">{`○ cache${e.props.view?.agentId === undefined ? '' : ' · main session'} · waiting for first response`}</Text>
+        </Box>
       )
     }
 
@@ -643,7 +652,7 @@ export const register: Register = (on, options) => {
     const whose = e.props.view?.agentId === undefined ? '' : ' · main session'
 
     return (
-      <Box>
+      <Box {...tightRow(e.surface)}>
         <Text color={isCold ? 'red' : left < CLOSE ? 'yellow' : 'green'} bold wrap="truncate-end">
           {isCold ? '○ CACHE COLD' : '● CACHE WARM'}
         </Text>

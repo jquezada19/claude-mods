@@ -1309,6 +1309,13 @@ const inTurn = ($: EngineInterface, work: () => Promise<void>): Promise<void> =>
 const queueRefresh = ($: EngineInterface, cause: Cause, isRead = false): Promise<void> =>
   inTurn($, () => refresh($, cause, isRead))
 
+// The desktop stacks the band's rows with its own gap and drops a row's vertical
+// margins, so a row is tightened by its own height: a box shorter than its line,
+// the line centred across it. The terminal has no gap to take back.
+const TIGHT_ROW = 0.6
+const tightRow = (surface: string, lines = 1): { height?: number; alignItems?: 'center'; justifyContent?: 'center' } =>
+  surface === 'desktop' ? { height: lines - 1 + TIGHT_ROW, alignItems: 'center', justifyContent: 'center' } : {}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
@@ -1741,8 +1748,12 @@ export const register: Register = on => {
       return next(e)
     }
 
+    // The lines this row draws: a bar each (or the one waiting line), and the footer.
+    const lines = Math.max(1, bars.length) + (bars.length > 0 && footer.length > 0 ? 1 : 0)
+    const { height, justifyContent } = tightRow(e.surface, lines)
+
     return (
-      <Box flexDirection="column">
+      <Box flexDirection="column" height={height} justifyContent={justifyContent}>
         {bars.length === 0 && (
           <Box>
             <Text color="magenta" bold>

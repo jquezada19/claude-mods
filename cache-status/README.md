@@ -95,6 +95,10 @@ Requires a Claude Code version with mods: the docs say v2.1.287 or later; seen w
 - The row's words cut at the band's edge instead of wrapping beside a docked pane.
 - The 1h/5m split of a cache write is read where Claude Code 2.1.330 reports it; the row stacks with other mods the way 2.1.323+ stacks band rows.
 
+## 0.9.1 (2026-12-07)
+
+- **Tighter band on the desktop.** The desktop app stacks the band's rows with its own gap and drops a row's vertical margins, so the row now takes less than a full line of height with its text centred across it, and sits closer to the rows of the other mods. The terminal row is unchanged.
+
 ## 0.9.0 (2026-11-23)
 
 - **Final-stretch countdown.** Under 10 minutes left, the time reads `m:ss` and ticks every second down to `0:00`; a 5m cache counts down this way from the start. Above 10 minutes, and once the cache is cold, the row redraws every 15 s as before.
