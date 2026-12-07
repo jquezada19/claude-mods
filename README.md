@@ -1,8 +1,9 @@
-# Claude Code mods: cache-status, usage-hp, ticket-phase, agents-panel and repo-diffs
+# Claude Code mods: cache-status, context-map, usage-hp, ticket-phase, agents-panel and repo-diffs
 
-Five small mods for Claude Code. Four add a row to the band just above the
+Six small mods for Claude Code. Five add a row to the band just above the
 prompt box, in the desktop app's Code tab and in the terminal; agents-panel
-also opens an `Agents` pane. The fifth, [repo-diffs](repo-diffs/README.md),
+also opens an `Agents` pane and context-map a `Context` pane. The sixth,
+[repo-diffs](repo-diffs/README.md),
 adds no row: it opens a **Repo diffs** pane with the branch diff of every repo
 the session edits outside its own folder.
 
@@ -19,6 +20,7 @@ In the terminal the same rows are text:
 
     ● 3 running · 270k · 2:14 ×3
     ● CACHE WARM · 59m left of 1h · last hit 100%
+    ◔ CONTEXT ████▏░░░░░░░░░░░░░░░▒▒ 13% full · 313k to auto-compact  Details
     ♥ 5H  ████████████░░░░░░░░  62% left · resets in 2h 14m · lasts past reset
     ♡ 7D  ███████░░░░░░░░░░░░░  34% left · resets in 4d · empty in ~1d 13h at this week's pace
           $0.30 this session
@@ -26,9 +28,10 @@ In the terminal the same rows are text:
 
 They only read figures Claude Code already has and draw them. They add no
 tools, and nothing in them makes a model call or adds to the prompt on its
-own, so they do not add to your usage. Two buttons act only when you press
+own, so they do not add to your usage. Three buttons act only when you press
 them: cache-status's cold-send guard can compact the conversation (**Compact
-now, then send**), and repo-diffs' **Send to prompt** fills the prompt box with
+now, then send**), context-map's **Recount** asks the token-count API for
+exact figures, and repo-diffs' **Send to prompt** fills the prompt box with
 your review comments. The Clawds are the Claude Code mascot: agents-panel gives each
 agent type its own costume, and ticket-phase gives each phase its own prop.
 
@@ -82,6 +85,19 @@ puts the prompt back in the box and compacts (compaction re-reads the cold
 context once, so it pays off only if the session goes on; press Enter when the
 row shows the new, smaller context); **Cancel** puts the prompt back in the box
 and sends nothing. A dismissed dialog sends as typed.
+
+### context-map
+
+How full the session's context window is, what fills it, and how far off
+auto-compaction is, from the same figures as `/context`. The row is a small
+gauge, the word `CONTEXT` in green, yellow or red, one bar coloured by what is
+in the window (its hatched end is the reserve auto-compaction keeps), the
+percent full and the room left before auto-compaction. `Details`, or `/ctx`,
+opens the **Context** pane: the window as one bar, five colour groups that open
+to their parts (tools, memory files, skills, agents, messages), the fill at the
+end of each turn, and the pace. It only reads; **Recount** in the pane is the
+one thing that sends a request, and only when pressed. Details:
+[context-map/README.md](context-map/README.md).
 
 ### usage-hp
 
@@ -192,7 +208,7 @@ macOS or Linux (paths separated by `:`):
 
     {
       "env": {
-        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel:~/.claude/mods/cache-status:~/.claude/mods/usage-hp:~/.claude/mods/ticket-phase:~/.claude/mods/repo-diffs"
+        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel:~/.claude/mods/cache-status:~/.claude/mods/context-map:~/.claude/mods/usage-hp:~/.claude/mods/ticket-phase:~/.claude/mods/repo-diffs"
       }
     }
 
@@ -200,7 +216,7 @@ Windows (paths separated by `;`, forward slashes):
 
     {
       "env": {
-        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel;~/.claude/mods/cache-status;~/.claude/mods/usage-hp;~/.claude/mods/ticket-phase;~/.claude/mods/repo-diffs"
+        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel;~/.claude/mods/cache-status;~/.claude/mods/context-map;~/.claude/mods/usage-hp;~/.claude/mods/ticket-phase;~/.claude/mods/repo-diffs"
       }
     }
 
@@ -245,6 +261,7 @@ session on the machine.
 | `/hp hide` | Hide the HP row; usage is still tracked |
 | `/hp show` | Bring the HP row back |
 | `/agents-panel` | Open or close the Agents pane (it also opens itself on the first subagent) |
+| `/ctx` | Open or close the Context pane |
 | `/diffs` | Open the Repo diffs pane and refresh it |
 
 A session that is already open picks up a new style after its next reply.

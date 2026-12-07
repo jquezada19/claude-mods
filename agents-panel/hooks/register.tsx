@@ -617,6 +617,11 @@ const tick = async ($: EngineInterface): Promise<void> => {
   await reconcile($, false)
 }
 
+// The desktop stacks the band's rows with its own gap and drops a row's vertical
+// margins, so the row is tightened by its own height: a box shorter than its
+// drawing (22px on a 20px line), the drawing centred across it.
+const TIGHT_ROW = 0.7
+
 export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     const started = await next(e)
@@ -1299,7 +1304,7 @@ export const register: Register = (on, options) => {
       const W = Math.max(180, Math.min(1600, (e.props.bodyColumns || 100) * 8 - 96))
 
       return (
-        <Box flexDirection="row" alignItems="center" gap={1}>
+        <Box flexDirection="row" alignItems="center" gap={1} height={TIGHT_ROW}>
           <Svg source={bandSvg(W, running, at)} alt={text} width={W} height={BAND_H} />
           {button}
         </Box>

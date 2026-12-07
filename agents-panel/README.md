@@ -196,3 +196,7 @@ at another copy of the mod).
 
 - **The details toggle is in the card.** On desktop `▸ Details` / `▾ Hide details` sits on a 32-high strip along the card's bottom edge, inside its outline, under a hairline; it was a bare word under the card. Opened, the task, tool uses and answer sit between the hairline and the toggle. The strip follows Astryx's grouped disclosure row (a 32 element height, a 1px rule above, the label at the start in the secondary colour).
 - The gap between cards is now above each card's outline, not under it, so the outline ends on the drawing's bottom edge, which is what the toggle is anchored to. The toggle's distance from the card's left edge is in character cells (6), the one figure here not checked against a desktop render.
+
+## 0.9.1 (2026-12-07)
+
+- **Tighter band on the desktop.** The desktop app stacks the band's rows with its own gap and drops a row's vertical margins, so the row now takes less height than its drawing, the drawing centred across it, and sits closer to the rows of the other mods. The terminal row is unchanged.

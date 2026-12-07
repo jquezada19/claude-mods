@@ -347,6 +347,11 @@ const pruneTallies = async ($: EngineInterface): Promise<void> => {
   }
 }
 
+// The desktop stacks the band's rows with its own gap and drops a row's vertical
+// margins, so the row is tightened by its own height: a box shorter than its
+// drawing (22px on a 20px line), the drawing centred across it.
+const TIGHT_ROW = 0.7
+
 export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
@@ -577,7 +582,11 @@ export const register: Register = (on, options) => {
         W,
       )
 
-      return <Svg source={source} alt={text} width={W} height={ROW_H} />
+      return (
+        <Box height={TIGHT_ROW} alignItems="center">
+          <Svg source={source} alt={text} width={W} height={ROW_H} />
+        </Box>
+      )
     }
 
     return (

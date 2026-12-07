@@ -78,3 +78,7 @@ A line that is not JSON, or misses or mistypes any of the five, is skipped and c
 - **No subprocess for a big sink.** A sink past what one read may copy is read as one ranged read of its newest 3 MiB (Claude Code's `$.fs.read` with an offset), not through `tail`; the first, cut row is still dropped.
 - **Collapsed band, no work.** While the band is collapsed the row is the ticket number alone, with no tally read or drawing.
 - Refreshes run one at a time, and a cached note path from another notes folder is looked up again.
+
+## 0.5.1 (2026-12-07)
+
+- **Tighter band on the desktop.** The desktop app stacks the band's rows with its own gap and drops a row's vertical margins, so the row now takes less height than its drawing, the drawing centred across it, and sits closer to the rows of the other mods. The terminal row is unchanged.
