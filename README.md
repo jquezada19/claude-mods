@@ -1,11 +1,13 @@
-# Claude Code mods: cache-status, context-map, usage-hp, ticket-phase, agents-panel and repo-diffs
+# Claude Code mods: cache-status, context-map, usage-hp, ticket-phase, agents-panel, repo-diffs and band-stack
 
-Six small mods for Claude Code. Five add a row to the band just above the
+Seven small mods for Claude Code. Five add a row to the band just above the
 prompt box, in the desktop app's Code tab and in the terminal; agents-panel
 also opens an `Agents` pane and context-map a `Context` pane. The sixth,
 [repo-diffs](repo-diffs/README.md),
 adds no row: it opens a **Repo diffs** pane with the branch diff of every repo
-the session edits outside its own folder.
+the session edits outside its own folder. The seventh,
+[band-stack](band-stack/README.md), only tightens the spacing between the rows
+in the desktop app.
 
 In the desktop app (every picture here is rendered from the mods' own drawing
 code by `docs/render.sh`):
@@ -208,7 +210,7 @@ macOS or Linux (paths separated by `:`):
 
     {
       "env": {
-        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel:~/.claude/mods/cache-status:~/.claude/mods/context-map:~/.claude/mods/usage-hp:~/.claude/mods/ticket-phase:~/.claude/mods/repo-diffs"
+        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel:~/.claude/mods/cache-status:~/.claude/mods/context-map:~/.claude/mods/usage-hp:~/.claude/mods/ticket-phase:~/.claude/mods/repo-diffs:~/.claude/mods/band-stack"
       }
     }
 
@@ -216,7 +218,7 @@ Windows (paths separated by `;`, forward slashes):
 
     {
       "env": {
-        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel;~/.claude/mods/cache-status;~/.claude/mods/context-map;~/.claude/mods/usage-hp;~/.claude/mods/ticket-phase;~/.claude/mods/repo-diffs"
+        "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/agents-panel;~/.claude/mods/cache-status;~/.claude/mods/context-map;~/.claude/mods/usage-hp;~/.claude/mods/ticket-phase;~/.claude/mods/repo-diffs;~/.claude/mods/band-stack"
       }
     }
 
